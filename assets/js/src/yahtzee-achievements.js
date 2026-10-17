@@ -91,13 +91,14 @@
                         continue;
                     }
                     //console.log("check Event ");
-                    //console.log("checker Object  ", checker);
+                    console.log("checker Object  ", checker);
                     //console.log("Event ", event," evv ",checker.definition.event);
-                    console.log("definition " , id,  "  :  ",checker.check(data));
+                  //  console.log("definition " , id,  "  :  ",checker.check(data));
 
                     if(checker.check(data)){
 
-                        console.log("Event can be unlocked ", event," evv ",checker.definition.target);
+                        console.log(checker);
+                        console.log("Event can be unlocked ", event," evv ",checker.definition.target, "  " , checker.progress);
                     }
 
                 }

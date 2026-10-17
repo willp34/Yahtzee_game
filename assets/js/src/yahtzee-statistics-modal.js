@@ -16,28 +16,50 @@
         bindEvents(){
 
             //modal panel
-            jQuery(document).on('click', '.yg-open-modal', () =>this.statistics_screen());
+            jQuery(document).on('click', '.yg-open-modal', (event) =>this.statistics_screen(event.currentTarget));
         }
 
-        async statistics_screen(){
+        async statistics_screen(button){
             jQuery("#rjf-form").remove();
             jQuery(this.modalBody).html("Loading !!!!");
             // Open modal
             jQuery(this.modal).addClass('active');
-
+            const popup = jQuery(button).data("popup");
             try{
 
-                const stats = await this.api.request("yg_statistics");
+                console.log("pop up  ", popup, "  ::  ",this);
+                let popupContent = null;
+                switch(popup){
+                    case "statistics":
+
+                        popupContent = await this.api.request("yg_statistics",
+                        {"screen":"statistics"});
+                        break;
+                    case "achievements":
+
+                        popupContent = await this.api.request("yg_statistics",
+                                                              {"screen":"achievement_list"});
+                        break;
+
+                }
+
                 //this.dice.stopAnimation();
 
+                if(!popupContent || typeof popupContent.body !== "string"){
+                    throw new Error("Invalid popup");
+                }
+                this.modalBody.innerHTML = popupContent.body;
 
-                this.modalBody.innerHTML = stats.body;
+                switch(popup){
+                    case "statistics":
+                        //STATISTICS
+                        this.YahtzeeStats = new Yahtzee_statistics();
+                        this.YahtzeeStats.loadStatistics();
+                        break;
+                    case "achievements":
+                        break;
 
-                //STATISTICS
-
-                this.YahtzeeStats = new Yahtzee_statistics();
-                this.YahtzeeStats.loadStatistics();
-
+                }
             }
             catch(err){
                 alert(err);

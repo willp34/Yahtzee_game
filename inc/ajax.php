@@ -156,9 +156,10 @@
          */
         public function yahtzee_statistics() {
 
+            $modalTemplate =sanitize_key($_POST['screen']);
             ob_start();
             // Load template file
-            include plugin_dir_path(dirname(__FILE__)) . 'templates/statistics.php';
+            include plugin_dir_path(dirname(__FILE__)) . "templates/$modalTemplate.php";
 
             $contents = ob_get_clean();
              wp_send_json_success([

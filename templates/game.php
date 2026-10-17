@@ -11,7 +11,8 @@
             <strong id="rolls"> </strong>
             <small> /3</small>
         </div>
-         <button id="yg-statistics" class="button  yg-open-modal">📊 Stats</button>
+        <button id="yg-statistics" data-popup="statistics" class="button  yg-open-modal">📊 Stats</button>
+        <button id="yg-achievements" data-popup="achievements" class="button  yg-open-modal">🏆 Achiements</button>
     </div>
     <div id="dice-board">
 

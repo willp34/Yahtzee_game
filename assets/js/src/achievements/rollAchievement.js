@@ -7,7 +7,7 @@
 */
         check(data){
             const condition = this.definition;
-            console.log("condition " ,condition);
+            //console.log("condition " ,condition);
             switch(condition.slug){
                 case "instant-yahtzee":
                     console.log("Test" , data.rolls, "  ", data.possible_scores.yahtzee)
