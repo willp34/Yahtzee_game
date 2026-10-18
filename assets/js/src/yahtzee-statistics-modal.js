@@ -57,12 +57,13 @@
                         this.YahtzeeStats.loadStatistics();
                         break;
                     case "achievements":
+                        this.achievementsGained = new Yahtzee_achievements();
                         break;
 
                 }
             }
             catch(err){
-                alert(err);
+                console.error(err);
 
                 this.messages.style.display = "block";
                 this.messages.textContent = err;

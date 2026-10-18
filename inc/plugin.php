@@ -23,6 +23,8 @@ class YG_Plugin
         add_shortcode('yahtzee', [$this,'render_shortcode']);
 
 
+        //Modal
+        add_action('wp_footer', array($this, 'yg_achievementGained_ToastPanel'));
        // new YG_Shortcode();
 
         new YG_Ajax();
@@ -206,6 +208,10 @@ class YG_Plugin
 
             ]
         );
+
+    }
+
+    public function yg_achievementGained_ToastPanel(){
 
     }
 }

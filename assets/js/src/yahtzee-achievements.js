@@ -1,6 +1,15 @@
     class Yahtzee_achievements {
 
+        //constructor(){
+
+
         constructor(definitions){
+
+            if(!definitions){
+               console.log("ACHIEVEMENTS Awarded");
+               this.showAchievementsGained();
+               return;
+            }
             this.achievements = definitions;
             this.checkers = {};
             //console.log("Achievements ", definitions);
@@ -22,22 +31,33 @@
             */
         }
 
-        unlock(id){
-            const achievement = this.achievements[id];
+        unlock(id,achievementType)
+        {
+            const achievement = achievementType;
+                console.log("UNLOCK " , this.achievements);
+                console.log("winnie",  this.achievements.achievementDefinitions[id] )
+                //," ",this.achievements.achievementProgress[i].unlocked )
+            if(!this.achievements.achievementDefinitions[id]  || this.achievements.achievementProgress[id].unlocked) return ;
+            console.log("unlock Checker  ",achievementType);
+          //  console.log("old achievement ",this.achievement[id]);
 
-            if(!achievement  || achievement.unlocked) return ;
+            //const achievementProgress =achievement.achievementProgress[id]
+            this.achievements.achievementProgress[id].progress  = achievement.progress;
+            this.achievements.achievementProgress[id].unlocked = achievement.unlocked ;
 
-            achievement.unlocked = true;
+            console.log("updated achievement ",this.achievements.achievementProgress[id]);
             this.save();
             this.show(id);
         }
 
         save(){
             localStorage.setItem(
-                'achievementProgress',
+                'achievementDefinitions',
                 JSON.stringify(this.achievements)
             );
         }
+
+
 
         load(){
             try {
@@ -99,6 +119,7 @@
 
                         console.log(checker);
                         console.log("Event can be unlocked ", event," evv ",checker.definition.target, "  " , checker.progress);
+                        this.unlock(id,checker);
                     }
 
                 }
@@ -178,6 +199,27 @@
             // Score 300+
             if( total >=300) this.unlock("monsterYahtzee");
 
+        }
+        showAchievementsGained(){
+            const cacheKey = "achievementDefinitions";
+
+            const data = JSON.parse(localStorage.getItem(cacheKey) || '{}');
+
+            const definitions = data.achievementDefinitions || {};
+            const progress = data.achievementProgress || {};
+
+            const showAchievementsGained = Object.fromEntries(
+                Object.entries(definitions).filter(([slug]) =>
+                progress[slug]?.progress > 0
+                )
+            );
+
+            console.log("SAVED", showAchievementsGained);
+
+            for(const [id,definition] of Object.entries(showAchievementsGained)){
+                let progressGained =progress[id];
+                console.log("SHOW ACHIEVEMENTS GAINED ", id, "  ", definition, "::: ", progressGained);
+            }
         }
 
         show(id){
