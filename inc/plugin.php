@@ -75,22 +75,56 @@ class YG_Plugin
             'yahtzee',
             YG_URL.'assets/css/game.css',
             [],
-            '1.0'
+            $this->yg_asset_version('assets/css/game.css')
         );
 
         wp_enqueue_style(
             'yahtzee_design',
             YG_URL.'assets/css/yahtzee-game.css',
             [],
-            '1.0'
+            $this->yg_asset_version('assets/css/game.css')
         );
 
         wp_enqueue_style(
             'yahtzee_statistics',
             YG_URL.'assets/css/yahtzee-statistics.css',
             [],
-            '1.0'
+            $this->yg_asset_version('assets/css/game.css')
         );
+
+
+
+
+        $yg_scripts = array(
+            'yahtzee_game' =>'assets/js/src/yahtzee-game.js',
+            'yahtzee_modal' =>'assets/js/src/yahtzee-statistics-modal.js',
+            'yahtzee_achievements'=>'assets/js/src/yahtzee-achievements.js',
+            'yahtzee_achievements_factory' =>'assets/js/src/achievements/achievementFactory.js',
+            'yahtzee_achievement' =>'assets/js/src/achievements/achievement.js',
+            'yahtzee_achievements_category' => 'assets/js/src/achievements/categoryAchievement.js',
+            'yahtzee_achievements_roll'=>
+            'assets/js/src/achievements/rollAchievement.js',
+            'yahtzee_achievements_target' =>'assets/js/src/achievements/targetAchievement.js',
+            'yahtzee_stats' =>'assets/js/src/yahtzee-statistics.js',
+            'yahtzee_dice' => 'assets/js/src/yahtzee-dice.js',
+            'yahtzee_scorecard_' =>'assets/js/src/yahtzee-sorecard.js',
+
+            'yahtzee_api' =>'assets/js/src/yahtzee-api.js',
+            'yahtzee_mainGame' => 'assets/js/game.js',
+
+
+        );
+        foreach ($yg_scripts as $handle => $path) {
+                wp_enqueue_script(
+                    $handle,
+                    YG_URL . $path,
+                    ['jquery'],
+                    $this->yg_asset_version($path),
+                    true
+                );
+            }
+
+        /*
         wp_enqueue_script(
             'yahtzee_game',
             YG_URL.'assets/js/src/yahtzee-game.js',
@@ -189,9 +223,9 @@ class YG_Plugin
             '1.0',
             true
         );
-
+*/
         wp_localize_script(
-            'yahtzee',
+            'yahtzee_mainGame',
             'Yahtzee',
             [
                 'initLucide' => true,
@@ -209,6 +243,14 @@ class YG_Plugin
             ]
         );
 
+    }
+    /**
+     * Enqueue a local asset with automatic cache busting.
+     */
+    public function yg_asset_version($path) {
+        $file = YG_PATH . $path;
+
+        return file_exists($file) ? filemtime($file) : '1.0';
     }
 
     public function yg_achievementGained_ToastPanel(){
