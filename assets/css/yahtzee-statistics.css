@@ -75,3 +75,39 @@
     border-radius:20px;
     font-weight:bold;
 }
+
+/*  Dice
+ */
+
+.dice-statistics {
+    margin-top: 24px;
+}
+
+.dice-statistics h3 {
+    margin-bottom: 12px;
+}
+
+.dice-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.dice-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border-radius: 10px;
+    background: #f3f4f6;
+}
+
+.dice-stat span {
+    font-size: 13px;
+    color: #555;
+}
+
+.dice-stat strong {
+    font-size: 24px;
+    color: #222;
+}

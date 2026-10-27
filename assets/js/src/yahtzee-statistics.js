@@ -12,6 +12,12 @@
 
             this.bonusBar = document.getElementById('bonusBar');
             this.scoreHistory = document.getElementById('scoreHistory');
+
+            this.totalRolls = document.getElementById('statTotalRolls');
+            this.yahtzees = document.getElementById('statYahtzees');
+            this.fullHouses = document.getElementById('statFullHouses');
+            this.smallStraights = document.getElementById('statSmallStraights');
+            this.largeStraights = document.getElementById('statLargeStraights');
         }
 
         saveStatistics(finalScore, scoreCard,diceStats, earnedUpperBonus){
@@ -93,7 +99,16 @@
             game_stats.scoreHistory.slice(-5).reverse().forEach(score =>{
                 this.scoreHistory.innerHTML +=
                     `<div class="score-pill">${score} </div>` ;
-            })
+            });
+
+            //load dice data
+            const diceStats = game_stats.diceStats || {};
+
+            this.totalRolls.textContent = diceStats.totalRolls ?? 0;
+            this.yahtzees.textContent = diceStats.yahtzees ?? 0;
+            this.fullHouses.textContent = diceStats.fullHouses ?? 0;
+            this.smallStraights.textContent = diceStats.smallStraights ?? 0;
+            this.largeStraights.textContent = diceStats.largeStraights ?? 0;
 
         }
     }

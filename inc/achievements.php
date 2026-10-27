@@ -538,6 +538,7 @@
             $post_id =wp_insert_post([
 
                 'post_title' => sanitize_text_field( $achievement['name']),
+                'post_name'    => sanitize_title($achievement['id']),
                 'post_content' => $achievement['description'],
                 'post_type' => 'achievement',
                 'post_status' => 'publish',

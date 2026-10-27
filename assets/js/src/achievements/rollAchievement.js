@@ -10,7 +10,7 @@
             //console.log("condition " ,condition);
             switch(condition.slug){
                 case "instant-yahtzee":
-                    console.log("Test" , data.rolls, "  ", data.possible_scores.yahtzee)
+                   // console.log("Test" , data.rolls, "  ", data.possible_scores.yahtzee)
 
                     if(
                         Number(data.rolls) === 1 &&

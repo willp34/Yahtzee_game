@@ -96,6 +96,10 @@
         */
 
             this.scorecard.setTotals(Yahtzee);
+            this.achievements.checkAchievements(
+                "gameOver",
+                Yahtzee
+            );
         }
 
         bindEvents(){

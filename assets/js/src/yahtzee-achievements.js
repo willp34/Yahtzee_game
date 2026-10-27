@@ -4,13 +4,14 @@
 
 
         constructor(definitions){
+            this.achievements = definitions;
 
             if(!definitions){
                console.log("ACHIEVEMENTS Awarded");
-               this.showAchievementsGained();
-               return;
+            //   this.showAchievementsGained();
+               return ;
             }
-            this.achievements = definitions;
+
             this.checkers = {};
             //console.log("Achievements ", definitions);
             this.load();
@@ -31,11 +32,12 @@
             */
         }
 
+
         unlock(id,achievementType)
         {
             const achievement = achievementType;
-                console.log("UNLOCK " , this.achievements);
-                console.log("winnie",  this.achievements.achievementDefinitions[id] )
+            //    console.log("UNLOCK " , this.achievements);
+              //  console.log("winnie",  this.achievements.achievementDefinitions[id] )
                 //," ",this.achievements.achievementProgress[i].unlocked )
             if(!this.achievements.achievementDefinitions[id]  || this.achievements.achievementProgress[id].unlocked) return ;
             console.log("unlock Checker  ",achievementType);
@@ -47,7 +49,11 @@
 
             console.log("updated achievement ",this.achievements.achievementProgress[id]);
             this.save();
-            this.show(id);
+
+            achievement_card.show(this.achievements.achievementDefinitions[id]  ,
+                                  this.achievements.achievementProgress[id])
+
+            //this.show(id);
         }
 
         save(){
@@ -111,14 +117,14 @@
                         continue;
                     }
                     //console.log("check Event ");
-                    console.log("checker Object  ", checker);
+                  //  console.log("checker Object  ", checker);
                     //console.log("Event ", event," evv ",checker.definition.event);
                   //  console.log("definition " , id,  "  :  ",checker.check(data));
 
                     if(checker.check(data)){
 
-                        console.log(checker);
-                        console.log("Event can be unlocked ", event," evv ",checker.definition.target, "  " , checker.progress);
+                    //    console.log(checker);
+                      //  console.log("Event can be unlocked ", event," evv ",checker.definition.target, "  " , checker.progress);
                         this.unlock(id,checker);
                     }
 

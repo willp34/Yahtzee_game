@@ -82,17 +82,22 @@ class YG_Plugin
             'yahtzee_design',
             YG_URL.'assets/css/yahtzee-game.css',
             [],
-            $this->yg_asset_version('assets/css/game.css')
+            $this->yg_asset_version('assets/css/yahtzee-game.css')
         );
 
         wp_enqueue_style(
             'yahtzee_statistics',
             YG_URL.'assets/css/yahtzee-statistics.css',
             [],
-            $this->yg_asset_version('assets/css/game.css')
+            $this->yg_asset_version('assets/css/yahtzee-statistics.css')
         );
 
-
+        wp_enqueue_style(
+            'yahtzee_achievement_card',
+            YG_URL.'assets/css/achievement-card.css',
+            [],
+            $this->yg_asset_version('assets/css/achievement-card.css')
+        );
 
 
         $yg_scripts = array(
@@ -105,11 +110,13 @@ class YG_Plugin
             'yahtzee_achievements_roll'=>
             'assets/js/src/achievements/rollAchievement.js',
             'yahtzee_achievements_target' =>'assets/js/src/achievements/targetAchievement.js',
+            'yahtzee_achievement_card' =>'assets/js/src/achievements/achievementCard.js',
             'yahtzee_stats' =>'assets/js/src/yahtzee-statistics.js',
             'yahtzee_dice' => 'assets/js/src/yahtzee-dice.js',
             'yahtzee_scorecard_' =>'assets/js/src/yahtzee-sorecard.js',
 
             'yahtzee_api' =>'assets/js/src/yahtzee-api.js',
+            'yahtzee_Awards' => 'assets/js/src/awards/awardsPage.js',
             'yahtzee_mainGame' => 'assets/js/game.js',
 
 
@@ -124,106 +131,6 @@ class YG_Plugin
                 );
             }
 
-        /*
-        wp_enqueue_script(
-            'yahtzee_game',
-            YG_URL.'assets/js/src/yahtzee-game.js',
-            [],
-            '1.0',
-            true
-        );
-        wp_enqueue_script(
-            'yahtzee_modal',
-            YG_URL.'assets/js/src/yahtzee-statistics-modal.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-        wp_enqueue_script(
-            'yahtzee_achievements',
-            YG_URL.'assets/js/src/yahtzee-achievements.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-        wp_enqueue_script(
-            'yahtzee_achievements_factory',
-            YG_URL.'assets/js/src/achievements/achievementFactory.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-
-        wp_enqueue_script(
-            'yahtzee_achievement',
-            YG_URL.'assets/js/src/achievements/achievement.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-
-
-        wp_enqueue_script(
-            'yahtzee_achievements_category',
-            YG_URL.'assets/js/src/achievements/categoryAchievement.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-
-        wp_enqueue_script(
-            'yahtzee_achievements_roll',
-            YG_URL.'assets/js/src/achievements/rollAchievement.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-        wp_enqueue_script(
-            'yahtzee_achievements_target',
-            YG_URL.'assets/js/src/achievements/targetAchievement.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-        wp_enqueue_script(
-            'yahtzee_stats',
-            YG_URL.'assets/js/src/yahtzee-statistics.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-        wp_enqueue_script(
-            'yahtzee_dice',
-            YG_URL.'assets/js/src/yahtzee-dice.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-
-        wp_enqueue_script(
-            'yahtzee_scorecard_',
-            YG_URL.'assets/js/src/yahtzee-sorecard.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-
-        wp_enqueue_script(
-            'yahtzee_api',
-            YG_URL.'assets/js/src/yahtzee-api.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-
-        wp_enqueue_script(
-            'yahtzee',
-            YG_URL.'assets/js/game.js',
-            ['jquery'],
-            '1.0',
-            true
-        );
-*/
         wp_localize_script(
             'yahtzee_mainGame',
             'Yahtzee',
@@ -254,6 +161,12 @@ class YG_Plugin
     }
 
     public function yg_achievementGained_ToastPanel(){
+
+
+        $template = YG_PATH . 'templates/achievementsDisplays/achievementPopup.php';
+        if (file_exists($template)) {
+            include $template;
+        }
 
     }
 }

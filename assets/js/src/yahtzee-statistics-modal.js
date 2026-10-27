@@ -27,7 +27,6 @@
             const popup = jQuery(button).data("popup");
             try{
 
-                console.log("pop up  ", popup, "  ::  ",this);
                 let popupContent = null;
                 switch(popup){
                     case "statistics":
@@ -57,7 +56,19 @@
                         this.YahtzeeStats.loadStatistics();
                         break;
                     case "achievements":
-                        this.achievementsGained = new Yahtzee_achievements();
+                        const achievementsGained =   JSON.parse(
+                            localStorage.getItem("achievementDefinitions") || 'null'
+                        );
+
+
+                        const awardsPage = new YahtzeeAwardsPage(
+                            achievementsGained.achievementDefinitions,
+                            (key) => {
+                                return achievementsGained.achievementProgress?.[key] || {};
+                            }
+                        );
+
+                        awardsPage.show();
                         break;
 
                 }

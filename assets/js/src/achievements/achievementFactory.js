@@ -2,10 +2,10 @@
     class AchievementFactory {
 
         static create(definition, progress){
-           // console.log("Definition Type: ", definition.type);
-            //console.log("Progress ", progress);
+
             switch(definition.type){
                 case "total":
+
                     return new TargetAchievement(definition,progress);
 
                 case "category":

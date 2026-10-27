@@ -7,8 +7,10 @@
 */
         check(data){
             const {stat, target} = this.definition;
-            const value = Number(data[stat] ?? 0) ;
-            console.log("Target checked")
+
+            //console.log("total value ", data.grand_total,"  :: ",stat, "  ", target)
+            const value = Number(data.grand_total ?? 0) ;
+            //console.log("Target checked  ", this.definition)
             if(!Number.isFinite(value))  return false;
 
             /*this.definition.progress = Math.min(

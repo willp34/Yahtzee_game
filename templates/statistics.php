@@ -34,6 +34,36 @@
     <h3>Recent Scores</h3>
         <div id="scoreHistory"></div>
 
+        <div class="dice-statistics">
+            <h3>Dice Statistics</h3>
+
+            <div class="dice-stat-grid">
+                <div class="dice-stat">
+                    <span>Total Rolls</span>
+                    <strong id="statTotalRolls">0</strong>
+                </div>
+
+                <div class="dice-stat">
+                    <span>Yahtzees</span>
+                    <strong id="statYahtzees">0</strong>
+                </div>
+
+                <div class="dice-stat">
+                    <span>Full Houses</span>
+                    <strong id="statFullHouses">0</strong>
+                </div>
+
+                <div class="dice-stat">
+                    <span>Small Straights</span>
+                    <strong id="statSmallStraights">0</strong>
+                </div>
+
+                <div class="dice-stat">
+                    <span>Large Straights</span>
+                    <strong id="statLargeStraights">0</strong>
+                </div>
+            </div>
+        </div>
     <button id="resetStats">Reset Statistics</button>
 
     </div>

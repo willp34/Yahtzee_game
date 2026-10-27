@@ -12,15 +12,19 @@
         updateProgress(value){
             if(this.unlocked){return false; }
 
+
             this.progress =Math.min(
                 value,
                 this.definition.target
             ) ;
-
             if(this.progress>= this.definition.target){
                 this.unlocked = true;
                 return this.unlocked;
             }
+            if(this.progress>0){
+                return true;
+            }
+
             return false;
         }
         getProgress() {
