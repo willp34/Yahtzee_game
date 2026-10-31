@@ -1,14 +1,15 @@
     class YahtzeeAwardsPage {
 
-        constructor(definition, progress){
-            this.definitions = definition,
-            this.AchievementState = progress;
+        constructor(store){
+            this.store = store;
+
             this.filter ='all';
 
             this.page = document.getElementById('awards-page');
             this.list = document.getElementById('awards-list');
             this.summary = document.getElementById('awards-summary');
             this.empty = document.getElementById('awards-empty');
+            this.reset = document.getElementById('reset-achievements');
 
             this.page.querySelectorAll('[data-filter]').forEach(button => {
                 button.addEventListener('click', () =>{
@@ -21,34 +22,48 @@
                     this.render();
                 })
             });
+
+            this.reset.addEventListener('click', ()=>this.clear())
         }
 
-        render(){
-            const awards = Object.entries(this.definitions).map(([key, definition]) =>{
-                const achievementState = this.AchievementState(key,definition) || {}  ;
 
-               const current= Math.max(
-                    0,
-                    Number(achievementState.progress ) || 0
-                )
+        clear(){
+            alert("clear");
+            localStorage.removeItem('achievementDefinitions');
+            localStorage.removeItem('achievementProgress');
+        }
+        render(){
+                const awards = this.store.getVisible().map( achievement=>{
+
+                if(!achievement) {return null;}
+
+                const current= Math.max(
+                        0,
+                        Number(achievement.progress ) || 0
+                    )
 
                 const target = Math.max(
                     1,
-                    Number(definition.target ?? 1) || 1
+                    Number(achievement.target ?? 1) || 1
                 ) ;
 
-                const unlocked = achievementState.unlocked === true;
+                const unlocked = achievement.unlocked === true;
                 const percent = unlocked
                     ? 100
                     : Math.min(100, Math.round(current / target * 100));
+                //key: achievement.key,
+                return {
+                        definition:achievement,
+                        current,
+                        target,
+                        unlocked,
+                        percent}
+            })
+            //.filter(award => award.unlocked || award.current>0)
 
-                return { key, definition, current, target, unlocked, percent}
-            }).filter(award => award.unlocked || award.current>0)
-            console.log("Progress  ", awards);
+            const unlockedCount = awards.filter(award => award.unlocked).length;
 
-            const unlockedCount = awards.filter(a => a.unlocked).length;
-
-            this.summary.textContent=  `${unlockedCount} / ${Object.keys(this.definitions).length} unlocked`;
+            this.summary.textContent=  `${unlockedCount} / ${Object.keys(awards).length} unlocked`;
 
             const filtered = awards.filter( award => {
                if( this.filter === 'unlocked'){
@@ -64,7 +79,6 @@
 
             this.list.replaceChildren();
             filtered.forEach(award => {
-                console.log("award show");
                 const card = document.createElement('article');
                 card.className = 'award-card' +
                      (award.unlocked ? ' is-unlocked' : '');

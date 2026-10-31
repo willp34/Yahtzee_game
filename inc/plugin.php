@@ -101,10 +101,18 @@ class YG_Plugin
 
 
         $yg_scripts = array(
+
+
             'yahtzee_game' =>'assets/js/src/yahtzee-game.js',
             'yahtzee_modal' =>'assets/js/src/yahtzee-statistics-modal.js',
-            'yahtzee_achievements'=>'assets/js/src/yahtzee-achievements.js',
-            'yahtzee_achievements_factory' =>'assets/js/src/achievements/achievementFactory.js',
+
+            'yahtzee_mainGame' => 'assets/js/game.js',
+
+            'yahtzee_api' =>'assets/js/src/yahtzee-api.js',
+            'yahtzee_achievements' =>'assets/js/src/yahtzee-achievements.js',
+
+             'yahtzee_achievement_store'  =>'assets/js/src/achievements/achievementStore.js',
+             'yahtzee_achievements_factory' =>'assets/js/src/achievements/achievementFactory.js',
             'yahtzee_achievement' =>'assets/js/src/achievements/achievement.js',
             'yahtzee_achievements_category' => 'assets/js/src/achievements/categoryAchievement.js',
             'yahtzee_achievements_roll'=>
@@ -115,17 +123,24 @@ class YG_Plugin
             'yahtzee_dice' => 'assets/js/src/yahtzee-dice.js',
             'yahtzee_scorecard_' =>'assets/js/src/yahtzee-sorecard.js',
 
-            'yahtzee_api' =>'assets/js/src/yahtzee-api.js',
             'yahtzee_Awards' => 'assets/js/src/awards/awardsPage.js',
-            'yahtzee_mainGame' => 'assets/js/game.js',
 
 
         );
         foreach ($yg_scripts as $handle => $path) {
-                wp_enqueue_script(
+            $dependencies = ['jquery'];
+
+            if ($handle === 'yahtzee_api') {
+                $dependencies[] = 'yahtzee_mainGame';
+            }
+
+            if ($handle === 'yahtzee_achievement_store') {
+                $dependencies[] = 'yahtzee_api';
+            }
+            wp_enqueue_script(
                     $handle,
                     YG_URL . $path,
-                    ['jquery'],
+                    $dependencies,
                     $this->yg_asset_version($path),
                     true
                 );

@@ -7,9 +7,9 @@
 */
         check(data){
             const condition = this.definition;
-            //console.log("condition " ,condition);
+            console.log("condition " ,condition, " ", this.progress);
             switch(condition.slug){
-                case "instant-yahtzee":
+                case "instant_yahtzee":
                    // console.log("Test" , data.rolls, "  ", data.possible_scores.yahtzee)
 
                     if(

@@ -56,16 +56,9 @@
                         this.YahtzeeStats.loadStatistics();
                         break;
                     case "achievements":
-                        const achievementsGained =   JSON.parse(
-                            localStorage.getItem("achievementDefinitions") || 'null'
-                        );
-
 
                         const awardsPage = new YahtzeeAwardsPage(
-                            achievementsGained.achievementDefinitions,
-                            (key) => {
-                                return achievementsGained.achievementProgress?.[key] || {};
-                            }
+                            achievementStore
                         );
 
                         awardsPage.show();

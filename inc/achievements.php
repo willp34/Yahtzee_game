@@ -33,6 +33,7 @@
                     "icon" => "🎲",
                     "type" => "score",
                     "event" => "score",
+                    "category"=>"yahtzee",
                     // "condition" => "yahtzee_rolled",
                     "target" => 1,
                     //"progress" => 0,
@@ -61,6 +62,7 @@
                     "icon" => "🏠",
                     "type" => "score",
                     "event" => "score",
+                    "category"=>"full_house",
                     // "condition" => "full-house_scored",
                     "target" => 1,
                     //"progress" => 0,
@@ -75,6 +77,7 @@
                     "icon" => "📏",
                     "type" => "score",
                     "event" => "score",
+                    "category"=>"small_straight",
                     // "condition" => "small-straight_scored",
                     "target" => 1,
                     //"progress" => 0,
@@ -89,6 +92,7 @@
                     "icon" => "🛣️",
                     "type" => "score",
                     "event" => "score",
+                    "category"=>"large_straight",
                     // "condition" => "large-straight_scored",
                     "target" => 1,
                     //"progress" => 0,
@@ -103,6 +107,7 @@
                     "icon" => "🎯",
                     "type" => "score",
                     "event" => "score",
+                    "category"=>"four_kind",
                     // "condition" => "four-of-a-kind_scored",
                     "target" => 1,
                     //"progress" => 0,
@@ -205,6 +210,7 @@
                     "icon" => "🎲",
                     "type" => "score",
                     "event" => "score",
+                    "category" => "chance",
                     // "condition" => "chance_score_gte",
                     "target" => 30,
                     //"progress" => 0,
@@ -219,6 +225,7 @@
                     "icon" => "🂡",
                     "type" => "score",
                     "event" => "score",
+                    "category" => "ones",
                     // "condition" => "ones_score_gte",
                     "target" => 5,
                     //"progress" => 0,
@@ -233,6 +240,7 @@
                     "icon" => "🎯",
                     "type" => "score",
                     "event" => "score",
+                    "category" => "sixes",
                     // "condition" => "sixes_score_gte",
                     "target" => 30,
                     //"progress" => 0,
@@ -558,6 +566,14 @@
             update_post_meta($post_id,'icon',$achievement['icon']);
             update_post_meta($post_id,'tier',$achievement['tier']);
             update_post_meta($post_id,'scope',$achievement['scope']);
+            // Only save category when it exists.
+            if (isset($achievement['category'])) {
+                update_post_meta(
+                    $post_id,
+                    'category',
+                    $achievement['category']
+                );
+            }
 
         }
 
@@ -575,17 +591,26 @@
             $achievements =[];
 
             foreach($posts as $post){
-                $achievements["achievementDefinitions"][$post->post_name] = [
+                $definition = [
                     'id'          => (int) $post->ID,
                     'slug'        => $post->post_name,
                     'name'        => $post->post_title,
                     'description' => wp_strip_all_tags($post->post_content),
                     'type'        => get_post_meta($post->ID, 'type', true),
                     'target'      => (int) get_post_meta($post->ID, 'target', true),
-                    'event'     => get_post_meta($post->ID, 'event', true)
+                    'event'       => get_post_meta($post->ID, 'event', true),
+                    'icon'        => get_post_meta($post->ID, 'icon', true),
                 ];
+
+                $category = get_post_meta($post->ID, 'category', true);
+
+                if ($category !== '') {
+                    $definition['category'] = $category;
+                }
+
+                $achievements["achievementDefinitions"][$post->post_name] = $definition;
                 $achievements["achievementProgress"][$post->post_name] = [
-                    "unlocked" => true,
+                    "unlocked" => false,
                     "progress" => 0
                 ] ;
             }

@@ -8,11 +8,10 @@
 
                     return new TargetAchievement(definition,progress);
 
-                case "category":
+                case "score":
                     return new CategoryAchievement(definition,progress);
                 case "roll":
                        return new RollAchievement(definition,progress);
-                case "score":
 
                 case "collection":
                 case "cumulative":

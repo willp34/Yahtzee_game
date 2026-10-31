@@ -4,6 +4,7 @@
         <div>
             <h1>Awards</h1>
             <p>Your achievements and progress</p>
+            <a href="#" id="reset-achievements">Reset achievements</a>
         </div>
 
         <div id="awards-summary"></div>

@@ -17,6 +17,7 @@
                 value,
                 this.definition.target
             ) ;
+
             if(this.progress>= this.definition.target){
                 this.unlocked = true;
                 return this.unlocked;

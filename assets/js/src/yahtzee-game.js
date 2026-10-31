@@ -4,7 +4,6 @@
         constructor(){
 
             this.api = new YahtzeeAPI();
-
             this.dice = new YahtzeeDice(
                 document.getElementById('dice-board')
             );
@@ -37,7 +36,9 @@
 
         async initialize(){
                 try{
-                    await this.initialize_Definitions();
+
+                    this.achievements = new Yahtzee_achievements();
+                    await this.achievements.ready;
                      this.bindEvents();
                     this.loadInitialState();
                 }catch (error) {
@@ -47,31 +48,6 @@
                     'Unable to initialize the game. Please try again.';
                 }
 
-        }
-        async initialize_Definitions() {
-
-                const cacheKey ="achievementDefinitions"
-                let definitions ;
-
-                try{
-                    definitions= JSON.parse(
-                        localStorage.getItem(cacheKey) || 'null'
-                    );
-                }
-                catch{
-                    definitions=null;
-                }
-
-                if(!definitions){
-                    const achievementsData = await this.api.request("yg_achievements");
-                    const definitions = achievementsData.achievements ?? {};
-                    if (!definitions) {
-                        throw new Error('Achievement definitions not found.');
-                    }
-                    localStorage.setItem(cacheKey, JSON.stringify(definitions));
-                }
-                //console.log("Definitions  ", definitions);
-            this.achievements = new Yahtzee_achievements(definitions);
         }
 
         loadInitialState(){
@@ -96,10 +72,10 @@
         */
 
             this.scorecard.setTotals(Yahtzee);
-            this.achievements.checkAchievements(
+         /*   this.achievements.checkAchievements(
                 "gameOver",
                 Yahtzee
-            );
+            );  */
         }
 
         bindEvents(){
@@ -180,7 +156,7 @@
 
                 this.applyState(scores);
                 this.achievements.checkAchievements(
-                    "category",
+                    "score",
                     scores
                 );
 
