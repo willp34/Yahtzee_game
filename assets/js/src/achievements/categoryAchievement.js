@@ -4,17 +4,17 @@
         /* constructor(definition){
             this.definition = definition;
         }
-*/
+*/=
         check(data){
             const scores = data.used_scores ?? {} ;
             const endOfGame = data.gameOver;
             const bonus = data.upper_bonus ?? 0;
 
-
+            const scores_length = Object.keys(scores).length
             let value = -1;
-            if(scores.length == 13 && (bonus == 35)){
+            if(scores_length == 13 ){
 
-                console("Bonus award  ")
+                console("Bonus award  ", bonus)
                 value = 1;
                 return this.updateProgress(value);
             }
