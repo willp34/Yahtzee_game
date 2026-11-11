@@ -111,4 +111,25 @@
             this.largeStraights.textContent = diceStats.largeStraights ?? 0;
 
         }
+
+        getStatistics() {
+
+            return JSON.parse(localStorage.getItem("yahtzeeStats")) || {
+                gamesPlayed: 0,
+                bestScore: 0,
+                totalScore: 0,
+                upperBonus: 0,
+                scoreHistory: [],
+                categoryTotals: {},
+                diceStats: {
+                    totalRolls: 0,
+                    yahtzees: 0,
+                    fullHouses: 0,
+                    smallStraights: 0,
+                    largeStraights: 0
+                }
+            };
+        }
     }
+
+    const GameStatistics = new Yahtzee_statistics()

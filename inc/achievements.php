@@ -315,6 +315,7 @@
                     "icon" => "🎰",
                     "type" => "cumulative",
                     "event" => "roll",
+                    "stat" => "diceStats.yahtzees",
                     // "condition" => "yahtzee_rolled",
                     "target" => 5,
                     //"progress" => 0,
@@ -329,6 +330,7 @@
                     "icon" => "👑",
                     "type" => "cumulative",
                     "event" => "roll",
+                    "stat" => "diceStats.yahtzees",
                     // "condition" => "yahtzee_rolled",
                     "target" => 25,
                     //"progress" => 0,
@@ -471,6 +473,7 @@
                     "icon" => "🎮",
                     "type" => "cumulative",
                     "event" => "gameOver",
+                    "stat" => "gamesPlayed",
                     // "condition" => "games_played_gte",
                     "target" => 50,
                     //"progress" => 0,
@@ -485,6 +488,7 @@
                     "icon" => "🎖️",
                     "type" => "cumulative",
                     "event" => "gameOver",
+                    "stat" => "gamesPlayed",
                     // "condition" => "games_played_gte",
                     "target" => 250,
                     //"progress" => 0,
@@ -498,7 +502,8 @@
                     "description" => "Earn 10,000 total points across all games.",
                     "icon" => "🧮",
                     "type" => "cumulative",
-                    "event" => "gameOver",
+                    "event" => "totalScore",
+                    "stat" => "gamesPlayed",
                     // "condition" => "lifetime_points_gte",
                     "target" => 10000,
                     //"progress" => 0,
@@ -513,6 +518,7 @@
                     "icon" => "💎",
                     "type" => "cumulative",
                     "event" => "gameOver",
+                    "event" => "totalScore",
                     // "condition" => "lifetime_points_gte",
                     "target" => 100000,
                     //"progress" => 0,
@@ -575,6 +581,13 @@
                 );
             }
 
+            if (isset($achievement['stat'])) {
+                update_post_meta(
+                    $post_id,
+                    'stat',
+                    $achievement['stat']
+                );
+            }
         }
 
         public function getAchievements(){
@@ -607,8 +620,14 @@
                 if ($category !== '') {
                     $definition['category'] = $category;
                 }
+                $statistics = get_post_meta($post->ID, 'stat', true);
+
+                if ($statistics !== '') {
+                    $definition['stat'] = $statistics;
+                }
 
                 $achievements["achievementDefinitions"][$post->post_name] = $definition;
+
                 $achievements["achievementProgress"][$post->post_name] = [
                     "unlocked" => false,
                     "progress" => 0

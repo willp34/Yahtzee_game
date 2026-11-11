@@ -117,9 +117,13 @@ class YG_Plugin
             'yahtzee_achievements_category' => 'assets/js/src/achievements/categoryAchievement.js',
             'yahtzee_achievements_roll'=>
             'assets/js/src/achievements/rollAchievement.js',
+
+            'yahtzee_achievements_cumulative'=>
+            'assets/js/src/achievements/cumulativeAchievement.js',
             'yahtzee_achievements_target' =>'assets/js/src/achievements/targetAchievement.js',
             'yahtzee_achievement_card' =>'assets/js/src/achievements/achievementCard.js',
             'yahtzee_stats' =>'assets/js/src/yahtzee-statistics.js',
+            'yahtzee_dice_stats' => 'assets/js/src/stats/yahtzee-dice-stats.js',
             'yahtzee_dice' => 'assets/js/src/yahtzee-dice.js',
             'yahtzee_scorecard_' =>'assets/js/src/yahtzee-sorecard.js',
 

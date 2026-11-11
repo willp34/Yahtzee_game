@@ -57,6 +57,8 @@
         }
 
         checkAchievements(event, data){
+
+            const GameStats = GameStatistics.getStatistics()
                console.log("Checker count:", Object.keys(this.checkers).length);
             for(const [id, checker] of Object.entries(this.checkers)){
                //
@@ -74,7 +76,13 @@
                     if(!progress || progress.unlocked){
                         continue;
                     }
-                    if(checker.check(data)){
+                    // Only cumulative achievements use lifetime statistics
+                    const achievementData = definition.type === "cumulative"
+                        ? GameStats
+                        : data;
+
+
+                    if(checker.check(achievementData)){
 
                     //    console.log(checker);
                         this.unlock(id, checker);

@@ -14,7 +14,11 @@
                        return new RollAchievement(definition,progress);
 
                 case "collection":
+                    break ;
+
                 case "cumulative":
+                    return new CumulativeAchievement(definition, progress)
+
                 case "streak":
                 case "gameOver":
                 case "game":

@@ -41,42 +41,51 @@
 
         }
         async getDatasource() {
-            const definitionsMissing =
-            Object.keys(this.definitions).length === 0;
-
-            const progressMissing =
-            Object.keys(this.progress).length === 0;
-
-            // Nothing to fetch if both already exist.
-            if (!definitionsMissing && !progressMissing) return;
 
             try {
+
+
                 const response = await this.api.request("yg_achievements");
-                const data = response?.achievements;
+
+                // Support either response structure
+                const data = response?.achievements ?? response;
 
                 if (!data) {
                     throw new Error("Achievement datasource not found.");
                 }
 
-                if (definitionsMissing && data.achievementDefinitions) {
+
+                if (data.achievementDefinitions &&
+                    Object.keys(data.achievementDefinitions).length > 0) {
+
                     this.definitions = data.achievementDefinitions;
 
-                    localStorage.setItem(
-                        "achievementDefinitions",
-                        JSON.stringify(this.definitions)
-                    );
-                }
+                localStorage.setItem(
+                    "achievementDefinitions",
+                    JSON.stringify(this.definitions)
+                );
 
-                if (progressMissing && data.achievementProgress) {
-                    this.progress = data.achievementProgress;
 
-                    localStorage.setItem(
-                        "achievementProgress",
-                        JSON.stringify(this.progress)
-                    );
-                }
+                    } else {
+                        console.error("No achievement definitions found in datasource.");
+                    }
+
+                    if (data.achievementProgress) {
+
+                        this.progress = data.achievementProgress;
+
+                        localStorage.setItem(
+                            "achievementProgress",
+                            JSON.stringify(this.progress)
+                        );
+
+
+                    }
+
             } catch (error) {
+
                 console.error("Failed to load achievements:", error);
+
             }
         }
 

@@ -204,6 +204,8 @@ white-space: nowrap;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
     gap: 14px;
+    max-height:500px;
+    overflow-y:scroll;
 }
 
 .award-card {

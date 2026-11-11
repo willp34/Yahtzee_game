@@ -52,59 +52,85 @@ class YahtzeeDice{
             this.container.appendChild(wrapper);
         });
     }
-    animateRoll(finalDice, onFinish){
+
+    animateRoll(finalDice) {
 
         clearInterval(this.timer);
-        //Small vibration on mobile
-        if(navigator.vibrate) navigator.vibrate(20);
-        // play rolling sound
-        //this.rollSound.currentTime = 0;
-        //this.rollSound.play().catch(() =>{});
-        const currentDice = [...this.dice];
 
+        // Identify dice that are not held.
         const rollingDice = this.held
-        .map((held,i) => held ? null :i)
-        .filter(i => i !== null );
-        // Random stop order feels more realistic
-        rollingDice.sort(() => Math.random() - 0.5);
-        // Rapidly change values while rolling
-        this.timer = setInterval(() => {
-            rollingDice.forEach(index =>{
-                currentDice[index] = Math.floor(Math.random()*6)+1;
-            });
-            this.dice = [...currentDice];
-            this.render(this.clickHandler,true);
-        },55);
+        .map((held, i) => held ? null : i)
+        .filter(i => i !== null);
 
-        // Stop each die one by one
+        // Nothing to animate if every die is held.
+        if (rollingDice.length === 0) {
+            this.dice = [...finalDice];
+            this.render(this.clickHandler);
+            return Promise.resolve();
+        }
 
-        rollingDice.forEach((index,order) =>{
-            setTimeout(() => {
-                currentDice[index] = finalDice[index];
-                this.dice =[...currentDice];
-                this.render(this.clickHandler);
-                const die = this.container.children[index].querySelector(".die");
-                die.classList.add("land");
+        return new Promise(resolve => {
+
+            if (navigator.vibrate) navigator.vibrate(20);
+
+            const currentDice = [...this.dice];
+
+            // Random stop order.
+            rollingDice.sort(() => Math.random() - 0.5);
+
+            // Animate only unheld dice.
+            this.timer = setInterval(() => {
+
+                rollingDice.forEach(index => {
+                    currentDice[index] = Math.floor(Math.random() * 6) + 1;
+                });
+
+                this.dice = [...currentDice];
+                this.render(this.clickHandler, true);
+
+            }, 55);
+
+            // Stop dice individually.
+            rollingDice.forEach((index, order) => {
 
                 setTimeout(() => {
-                    die.classList.remove("land");
-                }, 350);
 
-                // Last die stops
-                if(order === rollingDice.length -1){
-                    clearInterval(this.timer);
+                    currentDice[index] = finalDice[index];
+
+                    this.dice = [...currentDice];
+                    this.render(this.clickHandler);
+
+                    const die = this.container.children[index]
+                    .querySelector(".die");
+
+                    die.classList.add("land");
+
                     setTimeout(() => {
-                        this.dice =[...finalDice];
-                        this.render(this.clickHandler);
-                        onFinish?.();
-                    },60);
-                }
-            },650 +order * 120 );
+                        die.classList.remove("land");
+                    }, 350);
+
+                    // Last die stops.
+                    if (order === rollingDice.length - 1) {
+
+                        clearInterval(this.timer);
+
+                        setTimeout(() => {
+
+                            this.dice = [...finalDice];
+                            this.render(this.clickHandler);
+
+                            resolve();
+
+                        }, 60);
+                    }
+
+                }, 650 + order * 120);
+
+            });
+
         });
-        if(rollingDice.length ===0){
-            onFinish?.();
-        }
     }
+
 
     drawFace(die ,value){
 
