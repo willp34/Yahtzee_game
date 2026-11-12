@@ -22,6 +22,15 @@
 
             }
             const {category, target} = this.definition;
+
+            // Ensure this is a valid category achievement
+            if (!category) {
+                console.warn(
+                    "Category achievement missing category:",
+                    this.definition.id
+                );
+                return false;
+            }
             const categoryKey = category.toLowerCase();
 
             if (!Object.hasOwn(scores, categoryKey)) return false;

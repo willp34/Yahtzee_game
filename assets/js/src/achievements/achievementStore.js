@@ -74,7 +74,10 @@
                 // MERGE ACHIEVEMENT PROGRESS
                 // ==========================================
 
-                if (data.achievementProgress) {
+                if (
+                    data.achievementProgress &&
+                    typeof data.achievementProgress === 'object'
+                ){
 
                     const remoteProgress = data.achievementProgress;
 
@@ -129,12 +132,14 @@
         }
 
         saveProgress(key, state){
-             this.progress[key] = {
-                ...this.progress[key],
+
+            if (!key || !state) return;
+
+            this.progress[key] = {
+                ...(this.progress[key] || {}),
                 ...state
             };
-
-            saveAllDefinitions();
+            this.saveAllProgress();
         }
 
         saveAllDefinitions() {
