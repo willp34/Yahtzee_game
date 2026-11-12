@@ -1,4 +1,4 @@
-    class GameAchievement extends Achievement {
+    class GameOverAchievement extends Achievement {
 
         check(data){
             const {id,target} = this.definition;

@@ -20,7 +20,9 @@
                     return new CumulativeAchievement(definition, progress)
 
                 case "streak":
+                    return new  StreakAchievement(definition, progress);
                 case "gameOver":
+                    return new GameOverAchievement(definition, progress)
                 case "game":
 
             }

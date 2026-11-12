@@ -23,7 +23,9 @@
             this.definitions= this.read('achievementDefinitions', {});
             this.progress = this.read('achievementProgress',{});
             await this.getDatasource();
+            this.saveAllDefinitions();
             this.saveAllProgress();
+            return this;
         }
 
         read(key, fallback ={} ){
@@ -53,39 +55,48 @@
                 if (!data) {
                     throw new Error("Achievement datasource not found.");
                 }
+                // ==========================================
+                // MERGE ACHIEVEMENT DEFINITIONS
+                // ==========================================
 
+                if (
+                    data.achievementDefinitions &&
+                    Object.keys(data.achievementDefinitions).length > 0
+                ) {
 
-                if (data.achievementDefinitions &&
-                    Object.keys(data.achievementDefinitions).length > 0) {
+                    this.definitions = {
+                        ...data.achievementDefinitions,
+                        ...this.definitions
+                    };
 
-                    this.definitions = data.achievementDefinitions;
+                }
+                // ==========================================
+                // MERGE ACHIEVEMENT PROGRESS
+                // ==========================================
 
-                localStorage.setItem(
-                    "achievementDefinitions",
-                    JSON.stringify(this.definitions)
-                );
+                if (data.achievementProgress) {
 
+                    const remoteProgress = data.achievementProgress;
 
-                    } else {
-                        console.error("No achievement definitions found in datasource.");
+                    const mergedProgress = { ...remoteProgress };
+
+                    // Preserve existing local progress
+                    for (const key of Object.keys(this.progress)) {
+
+                        mergedProgress[key] = {
+                            ...(remoteProgress[key] || {}),
+                            ...this.progress[key]
+                        };
+
                     }
 
-                    if (data.achievementProgress) {
+                    this.progress = mergedProgress;
 
-                        this.progress = data.achievementProgress;
-
-                        localStorage.setItem(
-                            "achievementProgress",
-                            JSON.stringify(this.progress)
-                        );
-
-
-                    }
+                }
 
             } catch (error) {
 
                 console.error("Failed to load achievements:", error);
-
             }
         }
 
@@ -123,12 +134,25 @@
                 ...state
             };
 
-            localStorage.setItem(
-                'achievementProgress',
-                JSON.stringify(this.progress)
-            );
+            saveAllDefinitions();
         }
 
+        saveAllDefinitions() {
+
+            try {
+
+                localStorage.setItem(
+                    'achievementDefinitions',
+                    JSON.stringify(this.definitions)
+                );
+
+            } catch (error) {
+
+                console.error('Unable to save achievement definitions:', error);
+
+            }
+
+        }
         saveAllProgress() {
             try {
                 localStorage.setItem(

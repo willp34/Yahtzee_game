@@ -118,6 +118,10 @@ class YG_Plugin
             'yahtzee_achievements_roll'=>
             'assets/js/src/achievements/rollAchievement.js',
 
+            'yahtzee_achievements_gameOver'=>
+            'assets/js/src/achievements/gameAchievement.js',
+            'yahtzee_achievements_streak'=>
+            'assets/js/src/achievements/streakAchievement.js',
             'yahtzee_achievements_cumulative'=>
             'assets/js/src/achievements/cumulativeAchievement.js',
             'yahtzee_achievements_target' =>'assets/js/src/achievements/targetAchievement.js',
